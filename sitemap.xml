@@ -1,31 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://kj-data.github.io/projects/coffee-shop-sales/index.html</loc>
-    <lastmod>2026-10-05T01:49:57.212Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kj-data.github.io/projects/citibike-rebalancing/index.html</loc>
-    <lastmod>2026-10-05T01:49:57.208Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kj-data.github.io/about/index.html</loc>
-    <lastmod>2026-10-05T01:49:57.204Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kj-data.github.io/index.html</loc>
-    <lastmod>2026-10-05T01:49:57.205Z</lastmod>
-  </url>
-  <url>
     <loc>https://kj-data.github.io/portfolio/index.html</loc>
-    <lastmod>2026-10-05T01:49:57.205Z</lastmod>
+    <lastmod>2026-12-20T18:26:24.044Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kj-data.github.io/projects/coffee-shop-sales/index.html</loc>
+    <lastmod>2026-12-20T18:26:24.052Z</lastmod>
   </url>
   <url>
     <loc>https://kj-data.github.io/projects/tipping-analytics-pipeline/index.html</loc>
-    <lastmod>2026-10-05T01:49:57.213Z</lastmod>
+    <lastmod>2026-12-20T18:26:24.053Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kj-data.github.io/about/index.html</loc>
+    <lastmod>2026-12-20T18:26:24.044Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kj-data.github.io/index.html</loc>
+    <lastmod>2026-12-20T18:26:24.044Z</lastmod>
   </url>
   <url>
     <loc>https://kj-data.github.io/projects/NY_taxi_pipeline/index.html</loc>
-    <lastmod>2026-10-05T01:49:57.206Z</lastmod>
+    <lastmod>2026-12-20T18:26:24.046Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kj-data.github.io/projects/salesforce-aws-pipeline/index.html</loc>
+    <lastmod>2026-12-20T18:26:24.052Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kj-data.github.io/projects/citibike-rebalancing/index.html</loc>
+    <lastmod>2026-12-20T18:26:24.047Z</lastmod>
   </url>
 </urlset>

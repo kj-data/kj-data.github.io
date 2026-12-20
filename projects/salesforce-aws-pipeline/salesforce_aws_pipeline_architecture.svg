@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 470" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Salesforce to AWS pipeline architecture</title>
+  <desc id="d">EventBridge triggers a raw Lambda that reads credentials from Secrets Manager, extracts Accounts from Salesforce and writes JSON to the raw S3 bucket. An S3 event triggers a processed Lambda that cleans the file and writes it to the processed bucket. A curated scoring layer is planned. Everything is provisioned with Terraform.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke:#4a5568;stroke-width:1.5;rx:10}
+      .sf{fill:#e6f4fb;stroke:#00a1e0}
+      .lam{fill:#fff4e5;stroke:#ed8b00}
+      .s3{fill:#e9f7ef;stroke:#3f8624}
+      .sec{fill:#fdecec;stroke:#c7254e}
+      .ev{fill:#f3e8fd;stroke:#7b3fbf}
+      .plan{fill:#f7f7f7;stroke:#999;stroke-dasharray:6 4}
+      .h{font-size:15px;font-weight:600;fill:#1a202c;text-anchor:middle}
+      .s{font-size:12px;fill:#4a5568;text-anchor:middle}
+      .l{font-size:11.5px;fill:#4a5568}
+      .ln{stroke:#4a5568;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .dl{stroke:#999;stroke-width:1.6;fill:none;stroke-dasharray:6 4;marker-end:url(#a)}
+    </style>
+  </defs>
+
+  <!-- AWS account frame -->
+  <rect x="200" y="20" width="820" height="330" rx="14" fill="none" stroke="#a0aec0" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="215" y="42" class="l" font-weight="600">AWS account · us-east-2 · environment: dev</text>
+
+  <!-- Salesforce -->
+  <rect x="20" y="170" width="150" height="70" class="box sf"/>
+  <text x="95" y="200" class="h">Salesforce</text>
+  <text x="95" y="220" class="s">Account (SOQL)</text>
+
+  <!-- EventBridge -->
+  <rect x="235" y="60" width="170" height="60" class="box ev"/>
+  <text x="320" y="86" class="h">EventBridge</text>
+  <text x="320" y="105" class="s">daily cron (disabled)</text>
+
+  <!-- Secrets Manager -->
+  <rect x="235" y="270" width="170" height="60" class="box sec"/>
+  <text x="320" y="296" class="h">Secrets Manager</text>
+  <text x="320" y="315" class="s">OAuth credentials</text>
+
+  <!-- Lambda raw -->
+  <rect x="235" y="165" width="170" height="80" class="box lam"/>
+  <text x="320" y="195" class="h">Lambda raw</text>
+  <text x="320" y="214" class="s">Docker image (ECR)</text>
+  <text x="320" y="231" class="s">extract + metadata</text>
+
+  <!-- S3 raw -->
+  <rect x="455" y="165" width="150" height="80" class="box s3"/>
+  <text x="530" y="195" class="h">S3 raw</text>
+  <text x="530" y="214" class="s">JSON partitioned</text>
+  <text x="530" y="231" class="s">year/month/day</text>
+
+  <!-- Lambda processed -->
+  <rect x="655" y="165" width="170" height="80" class="box lam"/>
+  <text x="740" y="195" class="h">Lambda processed</text>
+  <text x="740" y="214" class="s">Docker image (ECR)</text>
+  <text x="740" y="231" class="s">clean records</text>
+
+  <!-- S3 processed -->
+  <rect x="865" y="165" width="140" height="80" class="box s3"/>
+  <text x="935" y="195" class="h">S3 processed</text>
+  <text x="935" y="214" class="s">clean JSON</text>
+
+  <!-- Planned curated -->
+  <rect x="845" y="270" width="160" height="60" class="box plan"/>
+  <text x="925" y="295" class="h" fill="#718096">Curated (planned)</text>
+  <text x="925" y="314" class="s">opportunity scoring</text>
+
+  <!-- Arrows -->
+  <path d="M320,120 L320,163" class="ln"/>
+  <text x="328" y="146" class="l">trigger</text>
+  <path d="M320,270 L320,247" class="ln"/>
+  <text x="328" y="262" class="l">get secret</text>
+  <path d="M233,205 L172,205" class="ln"/>
+  <text x="180" y="196" class="l">query</text>
+  <path d="M405,205 L453,205" class="ln"/>
+  <text x="412" y="196" class="l">put</text>
+  <path d="M605,205 L653,205" class="ln"/>
+  <text x="607" y="196" class="l">S3 event</text>
+  <path d="M825,205 L863,205" class="ln"/>
+  <path d="M935,245 L935,268" class="dl"/>
+
+  <!-- Terraform -->
+  <rect x="200" y="380" width="820" height="70" rx="12" fill="#f0ebfa" stroke="#7b42bc" stroke-width="1.5"/>
+  <text x="610" y="408" class="h">Terraform · infrastructure as code</text>
+  <text x="610" y="430" class="s">bootstrap (state bucket) · modules: data_lake, container_lambda · envs: dev (deployed), prod (validate only) · remote state in S3 with lockfile</text>
+</svg>

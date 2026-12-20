@@ -1,5 +1,12 @@
 [
   {
+    "objectID": "portfolio/index.html",
+    "href": "portfolio/index.html",
+    "title": "Portfolio",
+    "section": "",
+    "text": "Salesforce to AWS: A Serverless CRM Data Pipeline with Terraform\n\n\n\nData Engineering\n\nAWS\n\nSalesforce\n\nTerraform\n\nLambda\n\nS3\n\nDocker\n\n\n\nServerless pipeline that extracts CRM data from Salesforce into an S3 data lake with containerized AWS Lambda functions, provisioned with multi-environment Terraform and…\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nNYC Taxi: An End-to-End Data Pipeline on Google Cloud\n\n\n\nData Engineering\n\ndbt\n\nTerraform\n\nBigQuery\n\nKestra\n\nDocker\n\nGCP\n\nLooker Studio\n\n\n\nEnd-to-end batch ELT pipeline for NYC taxi trips (2019-2021), based on the DataTalksClub Data Engineering Zoomcamp, with Kestra and dbt packaged together in Docker and a…\n\n\n\nSep 30, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nCoffee Shop Sales: When and Where Maven Roasters Sells Most\n\n\n\nData Analysis\n\nEDA\n\nPower BI\n\n\n\nExploratory data analysis of sales transactions across three coffee shop locations in NYC.\n\n\n\nAug 14, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nCiti Bike Rebalancing: Where to Send the Vans\n\n\n\nData Analysis\n\nEDA\n\nGeospatial\n\n\n\nExploratory data analysis identifying which bike-share stations most need active rebalancing.\n\n\n\nJul 30, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nReal-Time Tipping Analytics Pipeline\n\n\n\nData Engineering\n\nETL\n\nSQL\n\nDashboard\n\n\n\nReal-time event ingestion and interactive analytics dashboard for a live-streaming platform.\n\n\n\nJan 15, 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
     "objectID": "projects/coffee-shop-sales/index.html",
     "href": "projects/coffee-shop-sales/index.html",
     "title": "Coffee Shop Sales: When and Where Maven Roasters Sells Most",
@@ -35,39 +42,39 @@
     "text": "Conclusions\n\nSales volume and revenue generated aren’t always aligned by product — some low-volume products drive more revenue per unit\nDay/hour patterns are key for optimizing staff allocation and avoiding bottlenecks during peak hours"
   },
   {
-    "objectID": "projects/citibike-rebalancing/index.html",
-    "href": "projects/citibike-rebalancing/index.html",
-    "title": "Citi Bike Rebalancing: Where to Send the Vans",
+    "objectID": "projects/tipping-analytics-pipeline/index.html",
+    "href": "projects/tipping-analytics-pipeline/index.html",
+    "title": "Real-Time Tipping Analytics Pipeline",
     "section": "",
-    "text": "Repository: View on GitHub"
+    "text": "Repositories Github: Ingestion pipeline · Dashboard\nBest time to go live: which day and hour see the most activity?"
   },
   {
-    "objectID": "projects/citibike-rebalancing/index.html#problem",
-    "href": "projects/citibike-rebalancing/index.html#problem",
-    "title": "Citi Bike Rebalancing: Where to Send the Vans",
+    "objectID": "projects/tipping-analytics-pipeline/index.html#problem",
+    "href": "projects/tipping-analytics-pipeline/index.html#problem",
+    "title": "Real-Time Tipping Analytics Pipeline",
     "section": "Problem",
-    "text": "Problem\nNew York’s Citi Bike stations suffer from inventory imbalance throughout the day — some stations empty out or overflow depending on the hour — forcing costly logistical decisions about which stations to prioritize for van-based bike rebalancing."
+    "text": "Problem\nLive-streaming platforms generate real-time interaction events (tips/donations), but without proper capture and structuring, this data is lost — making it impossible to identify audience patterns or user behavior over time."
   },
   {
-    "objectID": "projects/citibike-rebalancing/index.html#methodology",
-    "href": "projects/citibike-rebalancing/index.html#methodology",
-    "title": "Citi Bike Rebalancing: Where to Send the Vans",
+    "objectID": "projects/tipping-analytics-pipeline/index.html#methodology",
+    "href": "projects/tipping-analytics-pipeline/index.html#methodology",
+    "title": "Real-Time Tipping Analytics Pipeline",
     "section": "Methodology",
-    "text": "Methodology\n\nExploratory analysis with pandas + seaborn: trip duration distribution, correlation by user type (Subscriber vs. Customer)\nTime segmentation into hourly bands (Morning_rush_hours, day_time_hour, evening_rush_hour, off_peak_hour)\nVariance of usage per station across time bands — stations with high variance are the ones that fluctuate the most and need dynamic rebalancing\nGeospatial mapping with folium to visualize station popularity by location\n\ndf3['variance'] = df3[['Morning_rush_hours', 'day_time_hour',\n                        'evening_rush_hour', 'off_peak_hour']].var(axis=1)\ndf3.sort_values('variance', ascending=False)\n\n\n\nStation variance ranking"
+    "text": "Methodology\n\nReal-time ingestion via long-polling against the platform’s events API (requests, pagination handled through nextUrl)\nEvent deduplication within each session and batch insert into PostgreSQL (Supabase) using psycopg2.extras.execute_batch\nStructured logging and connection-error handling to keep the pipeline running continuously\nInteractive dashboard built with Dash + Plotly: activity heatmaps by time slot/day, user ranking, concentration analysis (Pareto principle), and peak-hour detection per user\n\n# Snippet: ingestion with deduplication\nif evento_id in eventos_vistos:\n    continue\neventos_vistos.add(evento_id)\nlote_datos.append((evento_id, usuario, tokens, hora, fecha))\n\n\n\nPipeline architecture"
   },
   {
-    "objectID": "projects/citibike-rebalancing/index.html#results-discussion",
-    "href": "projects/citibike-rebalancing/index.html#results-discussion",
-    "title": "Citi Bike Rebalancing: Where to Send the Vans",
+    "objectID": "projects/tipping-analytics-pipeline/index.html#results-discussion",
+    "href": "projects/tipping-analytics-pipeline/index.html#results-discussion",
+    "title": "Real-Time Tipping Analytics Pipeline",
     "section": "Results & Discussion",
-    "text": "Results & Discussion\nThe analysis identified the 20 stations with the highest usage variance across time bands — priority candidates for active rebalancing, distinct from the stations that are simply the “most popular” by total volume."
+    "text": "Results & Discussion\nThe dashboard revealed that the top 10 users account for a disproportionate share of total activity — a Pareto-like concentration pattern — and made it possible to identify peak engagement time slots by day of the week. It also enables instant weekly and biweekly reports to track trends in donor behavior over time.\n\n\n\nWeekly token contributions by user (anonymized)"
   },
   {
-    "objectID": "projects/citibike-rebalancing/index.html#conclusions",
-    "href": "projects/citibike-rebalancing/index.html#conclusions",
-    "title": "Citi Bike Rebalancing: Where to Send the Vans",
+    "objectID": "projects/tipping-analytics-pipeline/index.html#conclusions",
+    "href": "projects/tipping-analytics-pipeline/index.html#conclusions",
+    "title": "Real-Time Tipping Analytics Pipeline",
     "section": "Conclusions",
-    "text": "Conclusions\n\nTotal usage volume ≠ rebalancing need — variance across time bands is the correct indicator\nTime segmentation (rush hours vs. off-peak) is key for urban logistics decisions\nNext step: a predictive demand model per station/hour to automate route assignment"
+    "text": "Conclusions\n\nA real-time ingestion pipeline with deduplication is achievable even without complex streaming infrastructure (e.g., Kafka)\nInteractive visualization — rather than static reports — makes it much easier to explore temporal audience patterns\nNext step: extend the pipeline to track multiple channels and package it as a subscription service, monetizing the analytics to help cover hosting costs (the pipeline ran fully automated during the Railway free trial; continuous operation now requires a paid tier, as expected for production infrastructure)"
   },
   {
     "objectID": "about/index.html",
@@ -124,48 +131,6 @@
     "title": "Kelly Jauregui Acevedo",
     "section": "What I’m looking for",
     "text": "What I’m looking for\nI’m actively seeking remote opportunities as a Data Scientist or Data Engineer, where I can apply my engineering background to solve real data problems with international teams."
-  },
-  {
-    "objectID": "portfolio/index.html",
-    "href": "portfolio/index.html",
-    "title": "Portfolio",
-    "section": "",
-    "text": "NYC Taxi: An End-to-End Data Pipeline on Google Cloud\n\n\n\nData Engineering\n\ndbt\n\nTerraform\n\nBigQuery\n\nKestra\n\nDocker\n\nGCP\n\nLooker Studio\n\n\n\nEnd-to-end batch ELT pipeline for NYC taxi trips (2019-2021), based on the DataTalksClub Data Engineering Zoomcamp, with Kestra and dbt packaged together in Docker and a…\n\n\n\nSep 30, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nCoffee Shop Sales: When and Where Maven Roasters Sells Most\n\n\n\nData Analysis\n\nEDA\n\nPower BI\n\n\n\nExploratory data analysis of sales transactions across three coffee shop locations in NYC.\n\n\n\nAug 14, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nCiti Bike Rebalancing: Where to Send the Vans\n\n\n\nData Analysis\n\nEDA\n\nGeospatial\n\n\n\nExploratory data analysis identifying which bike-share stations most need active rebalancing.\n\n\n\nJul 30, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nReal-Time Tipping Analytics Pipeline\n\n\n\nData Engineering\n\nETL\n\nSQL\n\nDashboard\n\n\n\nReal-time event ingestion and interactive analytics dashboard for a live-streaming platform.\n\n\n\nJan 15, 2026\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "projects/tipping-analytics-pipeline/index.html",
-    "href": "projects/tipping-analytics-pipeline/index.html",
-    "title": "Real-Time Tipping Analytics Pipeline",
-    "section": "",
-    "text": "Repositories Github: Ingestion pipeline · Dashboard\nBest time to go live: which day and hour see the most activity?"
-  },
-  {
-    "objectID": "projects/tipping-analytics-pipeline/index.html#problem",
-    "href": "projects/tipping-analytics-pipeline/index.html#problem",
-    "title": "Real-Time Tipping Analytics Pipeline",
-    "section": "Problem",
-    "text": "Problem\nLive-streaming platforms generate real-time interaction events (tips/donations), but without proper capture and structuring, this data is lost — making it impossible to identify audience patterns or user behavior over time."
-  },
-  {
-    "objectID": "projects/tipping-analytics-pipeline/index.html#methodology",
-    "href": "projects/tipping-analytics-pipeline/index.html#methodology",
-    "title": "Real-Time Tipping Analytics Pipeline",
-    "section": "Methodology",
-    "text": "Methodology\n\nReal-time ingestion via long-polling against the platform’s events API (requests, pagination handled through nextUrl)\nEvent deduplication within each session and batch insert into PostgreSQL (Supabase) using psycopg2.extras.execute_batch\nStructured logging and connection-error handling to keep the pipeline running continuously\nInteractive dashboard built with Dash + Plotly: activity heatmaps by time slot/day, user ranking, concentration analysis (Pareto principle), and peak-hour detection per user\n\n# Snippet: ingestion with deduplication\nif evento_id in eventos_vistos:\n    continue\neventos_vistos.add(evento_id)\nlote_datos.append((evento_id, usuario, tokens, hora, fecha))\n\n\n\nPipeline architecture"
-  },
-  {
-    "objectID": "projects/tipping-analytics-pipeline/index.html#results-discussion",
-    "href": "projects/tipping-analytics-pipeline/index.html#results-discussion",
-    "title": "Real-Time Tipping Analytics Pipeline",
-    "section": "Results & Discussion",
-    "text": "Results & Discussion\nThe dashboard revealed that the top 10 users account for a disproportionate share of total activity — a Pareto-like concentration pattern — and made it possible to identify peak engagement time slots by day of the week. It also enables instant weekly and biweekly reports to track trends in donor behavior over time.\n\n\n\nWeekly token contributions by user (anonymized)"
-  },
-  {
-    "objectID": "projects/tipping-analytics-pipeline/index.html#conclusions",
-    "href": "projects/tipping-analytics-pipeline/index.html#conclusions",
-    "title": "Real-Time Tipping Analytics Pipeline",
-    "section": "Conclusions",
-    "text": "Conclusions\n\nA real-time ingestion pipeline with deduplication is achievable even without complex streaming infrastructure (e.g., Kafka)\nInteractive visualization — rather than static reports — makes it much easier to explore temporal audience patterns\nNext step: extend the pipeline to track multiple channels and package it as a subscription service, monetizing the analytics to help cover hosting costs (the pipeline ran fully automated during the Railway free trial; continuous operation now requires a paid tier, as expected for production infrastructure)"
   },
   {
     "objectID": "projects/NY_taxi_pipeline/index.html",
@@ -243,5 +208,110 @@
     "title": "NYC Taxi: An End-to-End Data Pipeline on Google Cloud",
     "section": "Conclusions",
     "text": "Conclusions\n\nConnecting tools that are usually taught separately (Terraform, Kestra, dbt, BigQuery) into one containerized pipeline makes the whole project reproducible from a fresh clone\nAutomated tests caught anomalous trips that would otherwise have gone unnoticed in the dashboard, so data quality checks belong inside the pipeline, not after it\nCombining a data pipeline with a business-facing dashboard turns raw trip records into answers a non-technical user can act on"
+  },
+  {
+    "objectID": "projects/salesforce-aws-pipeline/index.html",
+    "href": "projects/salesforce-aws-pipeline/index.html",
+    "title": "Salesforce to AWS: A Serverless CRM Data Pipeline with Terraform",
+    "section": "",
+    "text": "Repository: View on GitHub"
+  },
+  {
+    "objectID": "projects/salesforce-aws-pipeline/index.html#problem",
+    "href": "projects/salesforce-aws-pipeline/index.html#problem",
+    "title": "Salesforce to AWS: A Serverless CRM Data Pipeline with Terraform",
+    "section": "Problem",
+    "text": "Problem\nMany companies run their sales process in Salesforce, but the CRM is not built for analytics: reports are limited to what the platform offers, and the data cannot easily be combined with other sources. A common answer is to move CRM data into a cloud data lake where it can be cleaned, versioned and analyzed.\nThe goal of this project was to build that connection end to end: a serverless, reproducible pipeline that extracts data from Salesforce into AWS, provisioned entirely as code, while keeping the cloud bill close to zero."
+  },
+  {
+    "objectID": "projects/salesforce-aws-pipeline/index.html#data",
+    "href": "projects/salesforce-aws-pipeline/index.html#data",
+    "title": "Salesforce to AWS: A Serverless CRM Data Pipeline with Terraform",
+    "section": "Data",
+    "text": "Data\nI did not have access to a real Salesforce org with business data, so I simulated the use case. I loaded the public CRM Sales Opportunities dataset  into a Salesforce Developer org. It describes a fictional company that sells computer hardware, with accounts, products, sales teams and opportunities.\n\nSource tables: accounts, products, sales_teams, sales_pipeline\nLoaded into Salesforce: 85 accounts and 1,200 opportunities, using the Salesforce Bulk API from Python (simple-salesforce)\nData issues found during the load: the org’s country picklist rejected some values from the dataset (Philipines, Korea), so those accounts were recreated without a billing country and the original value was kept in the description field"
+  },
+  {
+    "objectID": "projects/salesforce-aws-pipeline/index.html#architecture",
+    "href": "projects/salesforce-aws-pipeline/index.html#architecture",
+    "title": "Salesforce to AWS: A Serverless CRM Data Pipeline with Terraform",
+    "section": "Architecture",
+    "text": "Architecture\n\nEventBridge triggers the extraction on a daily schedule (disabled by default to avoid costs; the function can also be invoked on demand)\nLambda raw reads the OAuth credentials from Secrets Manager, queries Salesforce with SOQL and writes the records to the raw S3 bucket as JSON, partitioned by year=/month=/day= and wrapped with a small data contract (source, ingested_at_utc, record_count, run_id)\nAn S3 event notification triggers Lambda processed, which cleans the records and writes them to the processed bucket under the same key\nBoth functions run as Docker images stored in Amazon ECR\n\n# Lambda raw: every file carries its own metadata\ndocumento = {\n    \"metadata\": {\n        \"source\": \"salesforce/Account\",\n        \"ingested_at_utc\": now.isoformat(timespec=\"seconds\"),\n        \"record_count\": len(registros),\n        \"run_id\": now.strftime(\"%Y%m%dT%H%M%SZ\"),\n    },\n    \"data\": registros,\n}"
+  },
+  {
+    "objectID": "projects/salesforce-aws-pipeline/index.html#tech-stack",
+    "href": "projects/salesforce-aws-pipeline/index.html#tech-stack",
+    "title": "Salesforce to AWS: A Serverless CRM Data Pipeline with Terraform",
+    "section": "Tech Stack",
+    "text": "Tech Stack\n\n\n\n\n\n\n\n\nLayer\nTool\nPurpose\n\n\n\n\nSource\nSalesforce\nCRM loaded with the simulated dataset\n\n\nInfrastructure\nTerraform\nAll AWS resources as code, with remote state in S3\n\n\nCompute\nAWS Lambda + Docker\nExtraction and processing functions\n\n\nRegistry\nAmazon ECR\nImmutable container images\n\n\nStorage\nAmazon S3\nRaw and processed data lake layers\n\n\nOrchestration\nEventBridge, S3 events\nDaily schedule and event-driven processing\n\n\nSecurity\nSecrets Manager, IAM\nCredentials outside the code, one least-privilege role per function\n\n\nMonitoring\nCloudWatch Logs\nFunction logs with 14-day retention"
+  },
+  {
+    "objectID": "projects/salesforce-aws-pipeline/index.html#methodology",
+    "href": "projects/salesforce-aws-pipeline/index.html#methodology",
+    "title": "Salesforce to AWS: A Serverless CRM Data Pipeline with Terraform",
+    "section": "Methodology",
+    "text": "Methodology\n\nInfrastructure as code\nThe infrastructure started as a single flat Terraform configuration. I restructured it following HashiCorp’s style guide:\n\nReusable modules: data_lake (the S3 buckets) and container_lambda (ECR repository, IAM role, policy and function), instantiated once per pipeline step with for_each\nOne root per environment: envs/dev is deployed; envs/prod is a skeleton that is only validated, because the project is meant to stay at near-zero cost\nRemote state: a bootstrap configuration creates a versioned S3 bucket for the Terraform state, with native S3 locking (use_lockfile)\nMigration without downtime: the existing resources were moved into the new structure with moved blocks and terraform init -migrate-state, so nothing had to be destroyed and recreated\nPlan before apply: every change is applied from a saved plan (terraform plan -out) that is reviewed first\n\n# Deploy the dev environment\ncd terraform/envs/dev\nterraform init\nterraform plan -out=dev.tfplan\nterraform apply dev.tfplan\n\n\nSecurity\n\nSalesforce credentials live in Secrets Manager and never appear in the code or in the Terraform state; Terraform only receives the secret’s ARN\nEach Lambda has its own IAM role, allowed to read and write only the buckets and the secret it needs\nECR tags are immutable, so a deployed image version cannot be overwritten; each release publishes both images under a new shared tag"
+  },
+  {
+    "objectID": "projects/salesforce-aws-pipeline/index.html#results-discussion",
+    "href": "projects/salesforce-aws-pipeline/index.html#results-discussion",
+    "title": "Salesforce to AWS: A Serverless CRM Data Pipeline with Terraform",
+    "section": "Results & Discussion",
+    "text": "Results & Discussion\n\nEnd-to-end run on dev: the raw function extracted all 85 Salesforce accounts and the processed function wrote the cleaned file to the processed layer automatically, triggered by the S3 event\nReproducible infrastructure: after the restructuring, terraform plan reports no changes, which confirms that the code describes exactly what is deployed\nNear-zero cost: the pipeline uses only pay-per-use services (Lambda, S3, EventBridge) plus one secret, and the schedule stays disabled unless it is needed"
+  },
+  {
+    "objectID": "projects/salesforce-aws-pipeline/index.html#challenges-lessons-learned",
+    "href": "projects/salesforce-aws-pipeline/index.html#challenges-lessons-learned",
+    "title": "Salesforce to AWS: A Serverless CRM Data Pipeline with Terraform",
+    "section": "Challenges & Lessons Learned",
+    "text": "Challenges & Lessons Learned\n\nA Lambda that could trigger itself. Writing raw and processed files to the same bucket risked an infinite loop, where the function would react to its own output. I first tried to solve it with permissions and prefixes, but separating the layers into two buckets turned out to be simpler and safer\nPushing images to ECR from Windows. With the newer aws login credentials, the ECR credential helper could not authenticate Docker, and the Windows credential store rejected the long ECR token. Exporting the session credentials to the shell before pushing solved it, and the procedure is documented in the repository’s runbook\nReal data is messy, even when it is simulated. Salesforce validation rules rejected some country values from the dataset, which is exactly the kind of issue a pipeline has to record instead of hiding"
+  },
+  {
+    "objectID": "projects/salesforce-aws-pipeline/index.html#next-steps",
+    "href": "projects/salesforce-aws-pipeline/index.html#next-steps",
+    "title": "Salesforce to AWS: A Serverless CRM Data Pipeline with Terraform",
+    "section": "Next Steps",
+    "text": "Next Steps\n\nOpportunity scoring: add a curated layer that scores the open opportunities (account win rate, product value, deal stage, account size) and produces a prioritized follow-up list per sales agent\nInsights report: turn that curated layer into a dashboard for the sales team\nExtract more objects: opportunities, products and users, not only accounts\nCI: a GitHub Actions workflow with terraform fmt -check, terraform validate and a Python linter on every push"
+  },
+  {
+    "objectID": "projects/salesforce-aws-pipeline/index.html#conclusions",
+    "href": "projects/salesforce-aws-pipeline/index.html#conclusions",
+    "title": "Salesforce to AWS: A Serverless CRM Data Pipeline with Terraform",
+    "section": "Conclusions",
+    "text": "Conclusions\n\nA serverless design (Lambda, S3, EventBridge) can connect a SaaS CRM to a cloud data lake with almost no fixed cost\nSeparating raw and processed layers into different buckets is not only good practice: it also prevents event-driven functions from triggering themselves\nInvesting in modular, multi-environment Terraform with remote state pays off early: the infrastructure could be reorganized and redeployed safely, with every change reviewed before it was applied"
+  },
+  {
+    "objectID": "projects/citibike-rebalancing/index.html",
+    "href": "projects/citibike-rebalancing/index.html",
+    "title": "Citi Bike Rebalancing: Where to Send the Vans",
+    "section": "",
+    "text": "Repository: View on GitHub"
+  },
+  {
+    "objectID": "projects/citibike-rebalancing/index.html#problem",
+    "href": "projects/citibike-rebalancing/index.html#problem",
+    "title": "Citi Bike Rebalancing: Where to Send the Vans",
+    "section": "Problem",
+    "text": "Problem\nNew York’s Citi Bike stations suffer from inventory imbalance throughout the day — some stations empty out or overflow depending on the hour — forcing costly logistical decisions about which stations to prioritize for van-based bike rebalancing."
+  },
+  {
+    "objectID": "projects/citibike-rebalancing/index.html#methodology",
+    "href": "projects/citibike-rebalancing/index.html#methodology",
+    "title": "Citi Bike Rebalancing: Where to Send the Vans",
+    "section": "Methodology",
+    "text": "Methodology\n\nExploratory analysis with pandas + seaborn: trip duration distribution, correlation by user type (Subscriber vs. Customer)\nTime segmentation into hourly bands (Morning_rush_hours, day_time_hour, evening_rush_hour, off_peak_hour)\nVariance of usage per station across time bands — stations with high variance are the ones that fluctuate the most and need dynamic rebalancing\nGeospatial mapping with folium to visualize station popularity by location\n\ndf3['variance'] = df3[['Morning_rush_hours', 'day_time_hour',\n                        'evening_rush_hour', 'off_peak_hour']].var(axis=1)\ndf3.sort_values('variance', ascending=False)\n\n\n\nStation variance ranking"
+  },
+  {
+    "objectID": "projects/citibike-rebalancing/index.html#results-discussion",
+    "href": "projects/citibike-rebalancing/index.html#results-discussion",
+    "title": "Citi Bike Rebalancing: Where to Send the Vans",
+    "section": "Results & Discussion",
+    "text": "Results & Discussion\nThe analysis identified the 20 stations with the highest usage variance across time bands — priority candidates for active rebalancing, distinct from the stations that are simply the “most popular” by total volume."
+  },
+  {
+    "objectID": "projects/citibike-rebalancing/index.html#conclusions",
+    "href": "projects/citibike-rebalancing/index.html#conclusions",
+    "title": "Citi Bike Rebalancing: Where to Send the Vans",
+    "section": "Conclusions",
+    "text": "Conclusions\n\nTotal usage volume ≠ rebalancing need — variance across time bands is the correct indicator\nTime segmentation (rush hours vs. off-peak) is key for urban logistics decisions\nNext step: a predictive demand model per station/hour to automate route assignment"
   }
 ]
