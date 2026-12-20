@@ -1,0 +1,111 @@
+---
+title: "Salesforce to AWS: A Serverless CRM Data Pipeline with Terraform"
+description: "Serverless pipeline that extracts CRM data from Salesforce into an S3 data lake with containerized AWS Lambda functions, provisioned with multi-environment Terraform and remote state, at near-zero cost."
+date: 2026-12-20
+image: salesforce_aws_pipeline_architecture.svg  # <-- PLACEHOLDER: replace with a thumbnail image (e.g. salesforce-aws.jpg)
+categories: [Data Engineering, AWS, Salesforce, Terraform, Lambda, S3, Docker]
+comments: false
+---
+**Repository:** [View on GitHub](https://github.com/kj-data/Pipeline-Salesforce-AWS) <!-- PLACEHOLDER: merge infra/terraform-multientorno into main before publishing -->
+
+![Pipeline architecture](salesforce_aws_pipeline_architecture.svg)
+
+## Problem
+
+Many companies run their sales process in Salesforce, but the CRM is not built for analytics: reports are limited to what the platform offers, and the data cannot easily be combined with other sources. A common answer is to move CRM data into a cloud data lake where it can be cleaned, versioned and analyzed.
+
+The goal of this project was to build that connection end to end: a serverless, reproducible pipeline that extracts data from Salesforce into AWS, provisioned entirely as code, while keeping the cloud bill close to zero.
+
+## Data
+
+I did not have access to a real Salesforce org with business data, so I simulated the use case. I loaded the public [CRM Sales Opportunities](https://www.kaggle.com/) dataset <!-- PLACEHOLDER: exact Kaggle / Maven Analytics URL --> into a Salesforce Developer org. It describes a fictional company that sells computer hardware, with accounts, products, sales teams and opportunities.
+
+- **Source tables:** `accounts`, `products`, `sales_teams`, `sales_pipeline`
+- **Loaded into Salesforce:** 85 accounts and 1,200 opportunities, using the Salesforce Bulk API from Python (`simple-salesforce`)
+- **Data issues found during the load:** the org's country picklist rejected some values from the dataset (`Philipines`, `Korea`), so those accounts were recreated without a billing country and the original value was kept in the description field
+
+## Architecture
+
+1. **EventBridge** triggers the extraction on a daily schedule (disabled by default to avoid costs; the function can also be invoked on demand)
+2. **Lambda raw** reads the OAuth credentials from **Secrets Manager**, queries Salesforce with SOQL and writes the records to the **raw** S3 bucket as JSON, partitioned by `year=/month=/day=` and wrapped with a small data contract (`source`, `ingested_at_utc`, `record_count`, `run_id`)
+3. An **S3 event notification** triggers **Lambda processed**, which cleans the records and writes them to the **processed** bucket under the same key
+4. Both functions run as **Docker images** stored in **Amazon ECR**
+
+```python
+# Lambda raw: every file carries its own metadata
+documento = {
+    "metadata": {
+        "source": "salesforce/Account",
+        "ingested_at_utc": now.isoformat(timespec="seconds"),
+        "record_count": len(registros),
+        "run_id": now.strftime("%Y%m%dT%H%M%SZ"),
+    },
+    "data": registros,
+}
+```
+
+## Tech Stack
+
+| Layer | Tool | Purpose |
+| --- | --- | --- |
+| Source | Salesforce | CRM loaded with the simulated dataset |
+| Infrastructure | Terraform | All AWS resources as code, with remote state in S3 |
+| Compute | AWS Lambda + Docker | Extraction and processing functions |
+| Registry | Amazon ECR | Immutable container images |
+| Storage | Amazon S3 | Raw and processed data lake layers |
+| Orchestration | EventBridge, S3 events | Daily schedule and event-driven processing |
+| Security | Secrets Manager, IAM | Credentials outside the code, one least-privilege role per function |
+| Monitoring | CloudWatch Logs | Function logs with 14-day retention |
+
+## Methodology
+
+### Infrastructure as code
+
+The infrastructure started as a single flat Terraform configuration. I restructured it following HashiCorp's style guide:
+
+- **Reusable modules:** `data_lake` (the S3 buckets) and `container_lambda` (ECR repository, IAM role, policy and function), instantiated once per pipeline step with `for_each`
+- **One root per environment:** `envs/dev` is deployed; `envs/prod` is a skeleton that is only validated, because the project is meant to stay at near-zero cost
+- **Remote state:** a `bootstrap` configuration creates a versioned S3 bucket for the Terraform state, with native S3 locking (`use_lockfile`)
+- **Migration without downtime:** the existing resources were moved into the new structure with `moved` blocks and `terraform init -migrate-state`, so nothing had to be destroyed and recreated
+- **Plan before apply:** every change is applied from a saved plan (`terraform plan -out`) that is reviewed first
+
+```bash
+# Deploy the dev environment
+cd terraform/envs/dev
+terraform init
+terraform plan -out=dev.tfplan
+terraform apply dev.tfplan
+```
+
+### Security
+
+- Salesforce credentials live in Secrets Manager and never appear in the code or in the Terraform state; Terraform only receives the secret's ARN
+- Each Lambda has its own IAM role, allowed to read and write only the buckets and the secret it needs
+- ECR tags are immutable, so a deployed image version cannot be overwritten; each release publishes both images under a new shared tag
+
+## Results & Discussion
+
+- **End-to-end run on dev:** the raw function extracted all 85 Salesforce accounts and the processed function wrote the cleaned file to the processed layer automatically, triggered by the S3 event
+- **Reproducible infrastructure:** after the restructuring, `terraform plan` reports no changes, which confirms that the code describes exactly what is deployed
+- **Near-zero cost:** the pipeline uses only pay-per-use services (Lambda, S3, EventBridge) plus one secret, and the schedule stays disabled unless it is needed <!-- PLACEHOLDER: add your monthly AWS cost if you want to show it -->
+
+<!-- PLACEHOLDER: add a screenshot (e.g. the S3 raw/processed objects or the CloudWatch log of a run) -->
+
+## Challenges & Lessons Learned
+
+- **A Lambda that could trigger itself.** Writing raw and processed files to the same bucket risked an infinite loop, where the function would react to its own output. I first tried to solve it with permissions and prefixes, but separating the layers into two buckets turned out to be simpler and safer
+- **Pushing images to ECR from Windows.** With the newer `aws login` credentials, the ECR credential helper could not authenticate Docker, and the Windows credential store rejected the long ECR token. Exporting the session credentials to the shell before pushing solved it, and the procedure is documented in the repository's runbook
+- **Real data is messy, even when it is simulated.** Salesforce validation rules rejected some country values from the dataset, which is exactly the kind of issue a pipeline has to record instead of hiding
+
+## Next Steps
+
+- **Opportunity scoring:** add a curated layer that scores the open opportunities (account win rate, product value, deal stage, account size) and produces a prioritized follow-up list per sales agent
+- **Insights report:** turn that curated layer into a dashboard for the sales team
+- **Extract more objects:** opportunities, products and users, not only accounts
+- **CI:** a GitHub Actions workflow with `terraform fmt -check`, `terraform validate` and a Python linter on every push
+
+## Conclusions
+
+1. A serverless design (Lambda, S3, EventBridge) can connect a SaaS CRM to a cloud data lake with almost no fixed cost
+2. Separating raw and processed layers into different buckets is not only good practice: it also prevents event-driven functions from triggering themselves
+3. Investing in modular, multi-environment Terraform with remote state pays off early: the infrastructure could be reorganized and redeployed safely, with every change reviewed before it was applied
